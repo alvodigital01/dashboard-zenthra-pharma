@@ -424,6 +424,65 @@ type ImportExpense = {
   amount: number;
 };
 
+const novemberDecemberExpensesToImport: readonly ImportExpense[] = [
+  { expenseDate: "2026-11-28", description: "Gasolina", category: "Variável", amount: 100 },
+  { expenseDate: "2026-11-28", description: "Aluguel Londrina", category: "Fixo", amount: 2500 },
+  {
+    expenseDate: "2026-11-28",
+    description: "Impressora - Dalton Yasuo Shiki (origem: comprovante)",
+    category: "Outros",
+    amount: 340
+  },
+  {
+    expenseDate: "2026-11-28",
+    description: "Capa de colchão",
+    category: "Matéria-prima",
+    amount: 70
+  },
+  {
+    expenseDate: "2026-11-30",
+    description: "Master Comfort Espumas (origem: comprovante)",
+    category: "Matéria-prima",
+    amount: 1302
+  },
+  {
+    expenseDate: "2026-11-30",
+    description: "Claude Code IA (origem: comprovante; possível transferência Stone → Nu)",
+    category: "Fixo",
+    amount: 117
+  },
+  {
+    expenseDate: "2026-11-30",
+    description: "Gasto pluma - Atman Brasil (origem: comprovante)",
+    category: "Matéria-prima",
+    amount: 340
+  },
+  {
+    expenseDate: "2026-11-30",
+    description: "Gasto pluma - Atman Brasil (origem: comprovante)",
+    category: "Matéria-prima",
+    amount: 1035
+  },
+  {
+    expenseDate: "2026-11-30",
+    description: "DETRAN (origem: comprovante)",
+    category: "Variável",
+    amount: 473.05
+  },
+  { expenseDate: "2026-11-30", description: "Gasolina", category: "Variável", amount: 100 },
+  {
+    expenseDate: "2026-12-01",
+    description: "Master Comfort Espumas (origem: comprovante)",
+    category: "Matéria-prima",
+    amount: 1960
+  },
+  { expenseDate: "2026-12-01", description: "Gasolina", category: "Variável", amount: 50 },
+  { expenseDate: "2026-12-01", description: "Correia", category: "Outros", amount: 830 }
+];
+const novemberDecemberImportMarkers = novemberDecemberExpensesToImport.map(
+  (_, index) => `LOTE-RELATORIO-GASTOS-2026-11-27-12-01-${String(index + 1).padStart(2, "0")}`
+);
+
 const november26ExpensesToImport: readonly ImportExpense[] = [
   { expenseDate: "2026-11-23", description: "Fibra", category: "Matéria-prima", amount: 1150 },
   { expenseDate: "2026-11-23", description: "Master Comfort", category: "Matéria-prima", amount: 1224 },
@@ -601,6 +660,12 @@ function ExpenseBatchCard({ expensesToImport, importMarkers, title, description 
 export function PendingExpensesImport() {
   return (
     <div className="space-y-4">
+      <ExpenseBatchCard
+        expensesToImport={novemberDecemberExpensesToImport}
+        importMarkers={novemberDecemberImportMarkers}
+        title="13 gastos de 27/11 a 01/12/2026"
+        description="Dados do relatório, pagamento via Pix por padrão e categorias organizadas pela descrição. Claude Code IA (R$ 117,00) foi mantido porque consta como saída; o relatório observa que pode ser uma transferência entre contas do titular."
+      />
       <ExpenseBatchCard
         expensesToImport={november26ExpensesToImport}
         importMarkers={november26ImportMarkers}

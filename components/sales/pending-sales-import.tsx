@@ -30,6 +30,67 @@ type ImportBatch = {
   sales: readonly ImportSale[];
 };
 
+const novemberDecemberSalesBatch: ImportBatch = {
+  title: "19 vendas de 27/11 a 01/12/2026",
+  prefix: "LOTE-RELATORIO-VENDAS-2026-11-27-12-01",
+  description:
+    "Dados do relatório; produto Espuma e categoria Espumas por padrão, exceto o lançamento Colchão, categorizado como Colchões. Status Pago, quantidade 1 e pagamento via Pix por padrão. Os lançamentos identificados como comprovante foram preservados nos detalhes.",
+  notes: "Importação do relatório de vendas e gastos de 27/11 a 01/12/2026.",
+  sales: [
+    { customerName: "Graciosa", unitPrice: 1250, saleDate: "2026-11-27" },
+    {
+      customerName: "Tapeçaria Zani",
+      unitPrice: 891,
+      saleDate: "2026-11-27",
+      details: "Origem: comprovante citado no relatório."
+    },
+    { customerName: "JC Estofados", unitPrice: 500, saleDate: "2026-11-28" },
+    { customerName: "Estofados 7", unitPrice: 300, saleDate: "2026-11-28" },
+    {
+      customerName: "Iguaçu - Eric Silva dos Santos",
+      unitPrice: 309,
+      saleDate: "2026-11-28",
+      details: "Origem: comprovante citado no relatório."
+    },
+    { customerName: "Novo Ambiente", unitPrice: 400, saleDate: "2026-11-28" },
+    { customerName: "Lucas", unitPrice: 300, saleDate: "2026-11-28" },
+    {
+      customerName: "Não informado",
+      productName: "Colchão",
+      productCategory: "Colchões",
+      unitPrice: 400,
+      saleDate: "2026-11-28",
+      details: "Descrição original do relatório: Colchão; cliente não informado."
+    },
+    { customerName: "Hudson", unitPrice: 100, saleDate: "2026-11-28" },
+    {
+      customerName: "Santos Estofados - José Donizeti",
+      unitPrice: 204,
+      saleDate: "2026-11-30",
+      details: "Origem: comprovante citado no relatório."
+    },
+    {
+      customerName: "Elshaday - Adalto Luiz Malvezi",
+      unitPrice: 180,
+      saleDate: "2026-11-30",
+      details: "Origem: comprovante citado no relatório."
+    },
+    {
+      customerName: "Ênio",
+      unitPrice: 130,
+      saleDate: "2026-11-30",
+      details: "Origem: comprovante citado no relatório."
+    },
+    { customerName: "Elshaday", unitPrice: 100, saleDate: "2026-11-30" },
+    { customerName: "Vanderley", unitPrice: 140, saleDate: "2026-11-30" },
+    { customerName: "Roberto", unitPrice: 159, saleDate: "2026-11-30" },
+    { customerName: "Tapeçaria Londrina", unitPrice: 300, saleDate: "2026-11-30" },
+    { customerName: "Jean", unitPrice: 221, saleDate: "2026-12-01" },
+    { customerName: "Vanderlei", unitPrice: 483, saleDate: "2026-12-01" },
+    { customerName: "Jakson", unitPrice: 100, saleDate: "2026-12-01" }
+  ]
+};
+
 const november26SalesBatch: ImportBatch = {
   title: "24 vendas de 23 a 26/11/2026",
   prefix: "LOTE-VENDAS-2026-11-23-26",
@@ -1023,6 +1084,7 @@ function ImportBatchCard({ batch }: { batch: ImportBatch }) {
 export function PendingSalesImport() {
   return (
     <div className="space-y-4">
+      <ImportBatchCard batch={novemberDecemberSalesBatch} />
       <ImportBatchCard batch={november26SalesBatch} />
       <ImportBatchCard batch={novemberSalesBatch} />
       <ImportBatchCard batch={whatsappOctober31SalesBatch} />
